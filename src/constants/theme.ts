@@ -1,4 +1,3 @@
-// src/constants/theme.ts
 
 export const colors = {
   primary: '#4A90E2',
@@ -12,11 +11,11 @@ export const colors = {
 
   border: '#E0E0E0',
   danger: '#e74c3c',
-  success: '#27ae60',  // добавил зеленый для успеха
+  success: '#27ae60', 
 };
 
 export const spacing = {
-  xs: 4,   // добавлено
+  xs: 4,
   s: 8,
   m: 16,
   l: 24,

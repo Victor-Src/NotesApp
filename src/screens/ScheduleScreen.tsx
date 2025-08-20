@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useTheme } from '../context/ThemeContext';  // твой контекст темы
+import { useTheme } from '../context/ThemeContext';
 
 type ScheduleItem = {
   id: string;
@@ -98,7 +98,7 @@ export default function ScheduleScreen() {
           mode="date"
           display="default"
           onChange={handleDateChange}
-          textColor={colors.textPrimary} // если поддерживается
+          textColor={colors.textPrimary}
         />
       )}
 

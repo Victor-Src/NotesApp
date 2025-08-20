@@ -1,4 +1,4 @@
-// src/components/TodoItem.tsx
+
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Pressable } from 'react-native';
 import { Todo } from '../types/Todo';

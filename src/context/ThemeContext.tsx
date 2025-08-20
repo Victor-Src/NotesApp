@@ -19,7 +19,7 @@ const lightColors = {
   danger: '#e74c3c',
   success: '#27ae60',
 
-  card: '#FFFFFF', // добавлено
+  card: '#FFFFFF',
 };
 
 const darkColors = {
@@ -36,7 +36,7 @@ const darkColors = {
   danger: '#e74c3c',
   success: '#27ae60',
 
-  card: '#1E1E1E', // добавлено
+  card: '#1E1E1E',
 };
 
 type ThemeContextType = {

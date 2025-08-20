@@ -109,7 +109,7 @@ export default function ShoppingScreen() {
           data={categories}
           keyExtractor={item => item}
           contentContainerStyle={styles.categoriesContainer}
-          style={{ maxHeight: 80, marginBottom: 8 }} // <-- Добавлено ограничение высоты и margin
+          style={{ maxHeight: 80, marginBottom: 8 }}
           renderItem={({ item: category }) => (
             <View style={styles.categoryWrapper}>
               <TouchableOpacity

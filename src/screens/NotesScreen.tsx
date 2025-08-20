@@ -49,19 +49,16 @@ export default function NotesScreen() {
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Разрешаем LayoutAnimation только для старой архитектуры Android (иначе это no-op)
   useEffect(() => {
     if (
       Platform.OS === 'android' &&
       !global.nativeFabricUIManager &&
       UIManager.setLayoutAnimationEnabledExperimental
     ) {
-      // @ts-ignore
       UIManager.setLayoutAnimationEnabledExperimental(true);
     }
   }, []);
 
-  // Загрузка заметок при монтировании
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -74,7 +71,6 @@ export default function NotesScreen() {
     loadData();
   }, []);
 
-  // Сохраняем и обновляем список (с анимацией по умолчанию)
   const persistAndSetFolders = useCallback(async (next: NoteFolder[], withAnimation = true) => {
     if (withAnimation) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setFolders(next);
@@ -123,7 +119,6 @@ export default function NotesScreen() {
     setFolderToDelete(null);
   }, [folderToDelete, folders, selectedFolder, persistAndSetFolders]);
 
-  // Открытие модалки переименования
   const openRenameModal = useCallback((folder: NoteFolder) => {
     setFolderToRename(folder);
     setRenameValue(folder.name);
@@ -154,7 +149,6 @@ export default function NotesScreen() {
     Keyboard.dismiss();
   }, [folderToRename, renameValue, folders, persistAndSetFolders, selectedFolder]);
 
-  // Сохранение заметки (без LayoutAnimation для большей отзывчивости)
   const saveCurrentNote = useCallback(
     async (noteText?: string, options?: { exitAfterSave?: boolean }) => {
       if (!selectedFolder) return;
@@ -173,7 +167,7 @@ export default function NotesScreen() {
           updatedAt: new Date().toISOString(),
         };
         const sorted = sortByUpdatedAt(folders.map(f => (f.id === updatedFolder.id ? updatedFolder : f)));
-        // записываем без визуальной анимации (быстрее при наборе)
+
         await persistAndSetFolders(sorted, false);
         setSelectedFolder(updatedFolder);
         if (options?.exitAfterSave) {
@@ -187,7 +181,7 @@ export default function NotesScreen() {
     [noteDraft, folders, selectedFolder, persistAndSetFolders]
   );
 
-  // Автосохранение с дебаунсом
+  // Автосохранение
   useEffect(() => {
     if (!selectedFolder) return;
     if (noteDraft === selectedFolder.note) return;
@@ -202,7 +196,6 @@ export default function NotesScreen() {
     };
   }, [noteDraft, selectedFolder?.id, saveCurrentNote]);
 
-  // Кнопка "назад" в режиме редактирования заметки
   const handleBackPress = () => {
     if (selectedFolder && noteDraft !== selectedFolder.note) {
       setUnsavedModalVisible(true);

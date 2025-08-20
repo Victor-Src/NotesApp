@@ -18,7 +18,7 @@ import TodoItem from '../components/TodoItem';
 import { Todo } from '../types/Todo';
 import { saveTodos, loadTodos } from '../utils/storage';
 import { spacing, radius, fontSizes } from '../constants/theme';
-import { useTheme } from '../context/ThemeContext'; // ✅ подключаем твой ThemeContext
+import { useTheme } from '../context/ThemeContext';
 
 type TodosByDate = {
   [date: string]: Todo[];
@@ -36,7 +36,7 @@ const formatDate = (isoDate: string) => {
 };
 
 export default function TodoScreen() {
-  const { colors, theme } = useTheme(); // ✅ берём цвета и тему
+  const { colors, theme } = useTheme();
   const [text, setText] = useState('');
   const [todos, setTodos] = useState<Todo[]>([]);
   const [editingTodoId, setEditingTodoId] = useState<string | null>(null);
